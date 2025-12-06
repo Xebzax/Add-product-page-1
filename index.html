@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Add Product | mngti apple ke</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --primary:#0B5FFF;
+      --accent:#10B981;
+      --muted:#6B7280;
+      --dark:#111827;
+      --bg:#f5f7fb;
+    }
+    *{box-sizing:border-box;}
+    body{
+      margin:0;
+      font-family:Inter;
+      background:var(--bg);
+      color:var(--dark);
+    }
+
+    /* Header */
+    header{
+      background:#fff;
+      padding:18px 28px;
+      border-bottom:1px solid #e5e7eb;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .brand .icon{
+      width:36px;
+      height:48px;
+      background:var(--dark);
+      border-radius:8px;
+    }
+    .brand .title{
+      font-family:Poppins;
+      font-weight:600;
+      font-size:20px;
+    }
+    .brand .title .blue{color:var(--primary);}
+    .brand .title .gray{color:var(--muted);font-size:14px;margin-left:6px;}
+
+    /* Layout */
+    main{
+      max-width:1300px;
+      margin:auto;
+      padding:28px;
+      display:flex;
+      gap:26px;
+    }
+
+    .content{
+      flex:1;
+    }
+
+    h2{
+      font-family:Poppins;
+      font-size:24px;
+      margin-bottom:22px;
+    }
+
+    .section{
+      background:#fff;
+      padding:22px;
+      border-radius:14px;
+      border:1px solid #e5e7eb;
+      margin-bottom:26px;
+    }
+
+    label{
+      display:block;
+      margin-bottom:6px;
+      font-weight:600;
+    }
+    input, select, textarea{
+      width:100%;
+      padding:14px;
+      border:1px solid #d1d5db;
+      border-radius:10px;
+      margin-bottom:14px;
+      font-size:15px;
+    }
+    textarea{
+      min-height:130px;
+      resize:none;
+    }
+
+    /* Image Upload */
+    .upload-box{
+      border:2px dashed #d1d5db;
+      border-radius:14px;
+      padding:28px;
+      text-align:center;
+      color:var(--muted);
+      cursor:pointer;
+      margin-bottom:18px;
+    }
+
+    .preview-row{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+    .preview{
+      width:120px;
+      height:120px;
+      border-radius:12px;
+      background:#e5e7eb;
+    }
+
+    /* Buttons */
+    .btn-primary{
+      background:var(--primary);
+      padding:16px;
+      color:white;
+      border-radius:12px;
+      font-weight:600;
+      border:none;
+      width:100%;
+      cursor:pointer;
+      margin-top:10px;
+      font-size:16px;
+    }
+    .btn-secondary{
+      background:white;
+      padding:16px;
+      border:1px solid #d1d5db;
+      border-radius:12px;
+      font-weight:600;
+      cursor:pointer;
+      width:100%;
+      margin-top:10px;
+      font-size:16px;
+    }
+
+    /* Summary Card */
+    .side-card{
+      width:300px;
+      background:#fff;
+      padding:22px;
+      border-radius:14px;
+      border:1px solid #e5e7eb;
+      height:fit-content;
+    }
+    .side-item{
+      display:flex;
+      justify-content:space-between;
+      margin-bottom:14px;
+      color:var(--muted);
+    }
+
+    .publish-toggle{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-top:10px;
+    }
+
+    @media(max-width:900px){
+      main{
+        flex-direction:column;
+      }
+      .side-card{
+        width:100%;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="icon"></div>
+    <div class="title">mngti <span class="blue">apple</span> <span class="gray">ke</span></div>
+  </div>
+</header>
+
+<main>
+  <div class="content">
+    <h2>Add Product</h2>
+
+    <!-- Product Info -->
+    <section class="section">
+      <h3>Product Information</h3>
+
+      <label>Product Name</label>
+      <input type="text" placeholder="e.g. iPhone 12">
+
+      <label>Category</label>
+      <select>
+        <option>New</option>
+        <option>Refurbished</option>
+        <option>Ex-UK</option>
+      </select>
+
+      <label>Brand</label>
+      <select>
+        <option>Apple</option>
+        <option>Samsung</option>
+        <option>Infinix</option>
+      </select>
+
+      <label>Model</label>
+      <input type="text" placeholder="e.g. A2172">
+
+      <label>Condition</label>
+      <select>
+        <option>New</option>
+        <option>Grade A</option>
+        <option>Grade B</option>
+        <option>Grade C</option>
+      </select>
+
+      <label>Storage</label>
+      <select>
+        <option>64GB</option>
+        <option>128GB</option>
+        <option>256GB</option>
+      </select>
+
+      <label>Color</label>
+      <select>
+        <option>Black</option>
+        <option>White</option>
+        <option>Blue</option>
+      </select>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section">
+      <h3>Pricing</h3>
+
+      <label>Regular Price (KES)</label>
+      <input type="number" placeholder="e.g. 55000">
+
+      <label>Discount Price (Optional)</label>
+      <input type="number" placeholder="e.g. 52000">
+
+      <label>Stock Quantity</label>
+      <input type="number" placeholder="e.g. 10">
+
+      <label>SKU (Optional)</label>
+      <input type="text" placeholder="e.g. MGJ73B/A">
+    </section>
+
+    <!-- Images -->
+    <section class="section">
+      <h3>Product Images</h3>
+
+      <div class="upload-box">Click to Upload Images</div>
+
+      <div class="preview-row">
+        <div class="preview"></div>
+        <div class="preview"></div>
+        <div class="preview"></div>
+      </div>
+    </section>
+
+    <!-- Description -->
+    <section class="section">
+      <h3>Description</h3>
+      <textarea placeholder="Describe the product..."></textarea>
+    </section>
+
+    <!-- Attributes -->
+    <section class="section">
+      <h3>Additional Features</h3>
+
+      <label><input type="checkbox"> Fast Charging</label>
+      <label><input type="checkbox"> Face ID</label>
+      <label><input type="checkbox"> Wireless Charging</label>
+      <label><input type="checkbox"> Water Resistant</label>
+      <label><input type="checkbox"> Accessories Included</label>
+    </section>
+
+    <button class="btn-primary">Save Product</button>
+    <button class="btn-secondary">Save as Draft</button>
+  </div>
+
+  <!-- Right Sidebar Summary -->
+  <div class="side-card">
+    <h3>Product Status</h3>
+
+    <div class="side-item"><span>Status</span><span>Draft</span></div>
+    <div class="side-item"><span>Created</span><span>—</span></div>
+    <div class="side-item"><span>Last Updated</span><span>—</span></div>
+
+    <div class="publish-toggle">
+      <input type="checkbox">
+      <span>Publish Product</span>
+    </div>
+  </div>
+
+</main>
+
+</body>
+</html>
